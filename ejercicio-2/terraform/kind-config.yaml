@@ -3,6 +3,11 @@ apiVersion: kind.x-k8s.io/v1alpha4
 
 nodes:
   - role: control-plane
+    extraMounts:
+      - hostPath: C:\Users\juane\k8s\mariadb
+        containerPath: /mnt/mariadb
+      - hostPath: C:\Users\juane\k8s\matomo
+        containerPath: /mnt/matomo
     extraPortMappings:
       - containerPort: 30081
         hostPort: 8081
